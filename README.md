@@ -1,17 +1,17 @@
 # ShishuShikkha
 
-ShishuShikkha is a kids learning platform for Bangladeshi children. Phase 1 is a public learning MVP for Bangla, English, and Arabic alphabets using local dummy data, colorful cards, pronunciation labels, words, animals, rhymes, and image-first UI.
+ShishuShikkha is a kids learning platform for Bangladeshi children. Phase 1 is a public learning MVP for Bangla, English, and Arabic learning items using local dummy data, colorful cards, pronunciation labels, words, animals, rhymes, and image-first UI.
 
 ## Phase 1 Scope
 
 Included:
 
 - Public homepage and learning routes
-- Bangla, English, and Arabic alphabet browsing
-- Letter detail pages with pronunciation, words, animals, and rhymes
+- Bangla, English, and Arabic browsing for alphabets, numbers, and punctuation
+- Learning item detail pages with pronunciation, words, animals, and rhymes
 - Animal gallery by language
 - Local TypeScript data structure for all current content
-- MongoDB-ready Mongoose `Letter` model for future integration
+- MongoDB-ready Mongoose `LearningItem` model for future integration
 - Manual audio-ready data model
 
 Not included in Phase 1:
@@ -39,11 +39,11 @@ Not included in Phase 1:
 
 The local data file currently includes:
 
-- Bangla: common vowels, consonants, and special signs
-- English: A-Z
-- Arabic: ا to ي
+- Bangla: vowels, consonants, numbers, and punctuation
+- English: letters, numbers, and punctuation
+- Arabic: letters, numbers, and punctuation
 
-Each letter includes:
+Each learning item includes:
 
 - Example word
 - Bangla and English meanings
@@ -56,7 +56,7 @@ Each letter includes:
 Main content file:
 
 ```txt
-src/data/letters.ts
+src/data/learning-items.ts
 ```
 
 Reusable content types:
@@ -68,7 +68,7 @@ src/types/content.ts
 Future MongoDB model:
 
 ```txt
-src/models/letter.model.ts
+src/models/learning-item.model.ts
 ```
 
 ## Manual Audio Plan
@@ -83,7 +83,7 @@ public/audio/en/a.mp3
 public/audio/ar/alif.mp3
 ```
 
-2. Add the file path to the related `audio` field in `src/data/letters.ts`:
+2. Add the file path to the related `audio` field in `src/data/learning-items.ts`:
 
 ```ts
 audio: {

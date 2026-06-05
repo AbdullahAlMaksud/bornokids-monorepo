@@ -3,18 +3,18 @@ import { ArrowRight } from "lucide-react"
 
 import { Card } from "@/components/ui/card"
 import { cn } from "@/lib/utils"
-import { languageLabels } from "@/src/data/letters"
-import type { LanguageCode } from "@/src/types/content"
+import { languageLabels } from "@/data/learning-items"
+import type { LanguageCode } from "@/types/content"
 
 interface LanguageCardProps {
   language: LanguageCode
   href?: string
 }
 
-const previewLetters: Record<LanguageCode, string[]> = {
-  bn: ["অ", "আ", "ক"],
-  en: ["A", "B", "C"],
-  ar: ["ا", "ب", "ت"],
+const previewSymbols: Record<LanguageCode, string[]> = {
+  bn: ["অ", "১", "।"],
+  en: ["A", "1", "?"],
+  ar: ["ا", "١", "؟"],
 }
 
 export function LanguageCard({ language, href = `/learn/${language}` }: LanguageCardProps) {
@@ -41,12 +41,12 @@ export function LanguageCard({ language, href = `/learn/${language}` }: Language
           <div className="flex items-end justify-between gap-4">
             <p className="max-w-44 text-lg font-extrabold leading-7 text-slate-800">{meta.tagline}</p>
             <div className="flex -space-x-3" dir={meta.direction}>
-              {previewLetters[language].map((letter) => (
+              {previewSymbols[language].map((symbol) => (
                 <span
-                  key={letter}
+                  key={symbol}
                   className="grid size-16 place-items-center rounded-full border-4 border-white bg-white/85 text-3xl font-black text-slate-900 shadow-md"
                 >
-                  {letter}
+                  {symbol}
                 </span>
               ))}
             </div>

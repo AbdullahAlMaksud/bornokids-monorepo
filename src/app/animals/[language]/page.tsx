@@ -7,7 +7,7 @@ import {
   isLanguageCode,
   languageCodes,
   languageLabels,
-} from "@/src/data/letters"
+} from "@/data/learning-items"
 
 export function generateStaticParams() {
   return languageCodes.map((language) => ({ language }))
@@ -32,7 +32,7 @@ export default async function LanguageAnimalsPage({
       <SectionHeader
         eyebrow={meta.banglaName}
         title={`${meta.nativeName} প্রাণী`}
-        description="অক্ষরের সঙ্গে শেখা সব প্রাণী এখানে একসঙ্গে। ছবিতে চাপ না দিলেও চোখে পড়বে, আর শুনতে চাইলে বোতাম চাপো।"
+        description="শেখার বিষয়ের সঙ্গে থাকা সব প্রাণী এখানে একসঙ্গে। ছবিতে চাপ না দিলেও চোখে পড়বে, আর শুনতে চাইলে বোতাম চাপো।"
       />
       <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {animals.map((animal, index) => (

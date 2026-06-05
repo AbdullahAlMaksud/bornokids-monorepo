@@ -1,6 +1,6 @@
 import { LanguageCard } from "@/components/learning/LanguageCard"
 import { SectionHeader } from "@/components/learning/SectionHeader"
-import { languageCodes } from "@/src/data/letters"
+import { languageCodes } from "@/data/learning-items"
 
 export default function AnimalsPage() {
   return (
@@ -8,7 +8,7 @@ export default function AnimalsPage() {
       <SectionHeader
         eyebrow="প্রাণী ঘর"
         title="কোন ভাষায় প্রাণী দেখব?"
-        description="প্রতিটি ভাষার অক্ষরের সঙ্গে থাকা প্রাণীগুলো এক জায়গায় দেখা যাবে।"
+        description="প্রতিটি ভাষার শেখার বিষয়ের সঙ্গে থাকা প্রাণীগুলো এক জায়গায় দেখা যাবে।"
       />
       <div className="mt-8 grid gap-5 md:grid-cols-3">
         {languageCodes.map((language) => (

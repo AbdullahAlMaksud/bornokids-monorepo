@@ -1,5 +1,6 @@
 export type LanguageCode = "bn" | "en" | "ar"
 export type ContentStatus = "draft" | "published" | "archived"
+export type LearningItemType = "vowel" | "consonant" | "letter" | "number" | "punctuation"
 
 export interface MediaAsset {
   url: string
@@ -39,10 +40,11 @@ export interface RhymeItem {
   audio?: AudioAsset
 }
 
-export interface Letter {
+export interface LearningItem {
   _id?: string
   language: LanguageCode
-  letter: string
+  type: LearningItemType
+  symbol: string
   slug: string
   order: number
   pronunciation: string

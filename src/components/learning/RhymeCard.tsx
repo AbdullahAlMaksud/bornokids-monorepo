@@ -1,6 +1,6 @@
 import { AudioButton } from "@/components/learning/AudioButton"
 import { Card } from "@/components/ui/card"
-import type { LanguageCode, RhymeItem } from "@/src/types/content"
+import type { LanguageCode, RhymeItem } from "@/types/content"
 
 interface RhymeCardProps {
   rhyme: RhymeItem

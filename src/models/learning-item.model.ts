@@ -1,6 +1,6 @@
 import mongoose, { Schema, type Model } from "mongoose"
 
-import type { Letter } from "@/src/types/content"
+import type { LearningItem } from "@/types/content"
 
 const MediaAssetSchema = new Schema(
   {
@@ -55,7 +55,7 @@ const RhymeItemSchema = new Schema(
   { _id: false }
 )
 
-const LetterSchema = new Schema<Letter>(
+const LearningItemSchema = new Schema<LearningItem>(
   {
     language: {
       type: String,
@@ -63,7 +63,13 @@ const LetterSchema = new Schema<Letter>(
       required: true,
       index: true,
     },
-    letter: { type: String, required: true, trim: true },
+    type: {
+      type: String,
+      enum: ["vowel", "consonant", "letter", "number", "punctuation"],
+      required: true,
+      index: true,
+    },
+    symbol: { type: String, required: true, trim: true },
     slug: { type: String, required: true, trim: true, lowercase: true },
     order: { type: Number, required: true, min: 1 },
     pronunciation: { type: String, required: true, trim: true },
@@ -86,9 +92,9 @@ const LetterSchema = new Schema<Letter>(
   { timestamps: true }
 )
 
-LetterSchema.index({ language: 1, slug: 1 }, { unique: true })
-LetterSchema.index({ language: 1, order: 1 })
+LearningItemSchema.index({ language: 1, slug: 1 }, { unique: true })
+LearningItemSchema.index({ language: 1, type: 1, order: 1 })
 
-export const LetterModel =
-  (mongoose.models.Letter as Model<Letter> | undefined) ??
-  mongoose.model<Letter>("Letter", LetterSchema)
+export const LearningItemModel =
+  (mongoose.models.LearningItem as Model<LearningItem> | undefined) ??
+  mongoose.model<LearningItem>("LearningItem", LearningItemSchema)

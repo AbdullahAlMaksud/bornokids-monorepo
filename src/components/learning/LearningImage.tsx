@@ -1,6 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 
-import type { MediaAsset } from "@/src/types/content"
+import type { MediaAsset } from "@/types/content"
 
 interface LearningImageProps {
   asset: MediaAsset

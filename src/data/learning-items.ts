@@ -1,4 +1,11 @@
-import type { AnimalItem, LanguageCode, Letter, MediaAsset, WordItem } from "@/src/types/content"
+import type {
+  AnimalItem,
+  LanguageCode,
+  LearningItem,
+  LearningItemType,
+  MediaAsset,
+  WordItem,
+} from "@/types/content"
 
 type Direction = "ltr" | "rtl"
 
@@ -8,6 +15,12 @@ type LanguageMeta = {
   banglaName: string
   tagline: string
   direction: Direction
+  accent: string
+}
+
+type LearningSectionMeta = {
+  title: string
+  subtitle: string
   accent: string
 }
 
@@ -29,8 +42,8 @@ type AnimalSeed = {
   emoji: string
 }
 
-type LetterSeed = {
-  letter: string
+type LearningItemSeed = {
+  symbol: string
   slug: string
   pronunciation: string
   banglaPronunciation?: string
@@ -38,6 +51,7 @@ type LetterSeed = {
   exampleWordMeaningBn: string
   exampleWordMeaningEn: string
   emoji: string
+  type?: LearningItemType
   words: [WordSeed, WordSeed]
   rhyme: string
 }
@@ -47,7 +61,7 @@ export const languageLabels: Record<LanguageCode, LanguageMeta> = {
     name: "Bangla",
     nativeName: "বাংলা",
     banglaName: "বাংলা",
-    tagline: "স্বরবর্ণ, ব্যঞ্জনবর্ণ আর বিশেষ চিহ্ন দিয়ে মজার শেখা",
+    tagline: "স্বরবর্ণ, ব্যঞ্জনবর্ণ, সংখ্যা আর যতিচিহ্ন দিয়ে মজার শেখা",
     direction: "ltr",
     accent: "from-amber-200 via-orange-200 to-rose-200",
   },
@@ -55,7 +69,7 @@ export const languageLabels: Record<LanguageCode, LanguageMeta> = {
     name: "English",
     nativeName: "English",
     banglaName: "ইংরেজি",
-    tagline: "A থেকে Z শিখি ছবি, শব্দ আর ছড়ায়",
+    tagline: "Letters, numbers and punctuation শিখি ছবি, শব্দ আর ছড়ায়",
     direction: "ltr",
     accent: "from-sky-200 via-cyan-200 to-emerald-200",
   },
@@ -63,7 +77,7 @@ export const languageLabels: Record<LanguageCode, LanguageMeta> = {
     name: "Arabic",
     nativeName: "العربية",
     banglaName: "আরবি",
-    tagline: "ا থেকে ي পর্যন্ত আরবি অক্ষর শিখি বাংলা উচ্চারণে",
+    tagline: "আরবি অক্ষর, সংখ্যা আর যতিচিহ্ন শিখি বাংলা উচ্চারণে",
     direction: "rtl",
     accent: "from-violet-200 via-fuchsia-200 to-pink-200",
   },
@@ -73,6 +87,68 @@ export const languageCodes = ["bn", "en", "ar"] as const satisfies readonly Lang
 
 export function isLanguageCode(value: string): value is LanguageCode {
   return languageCodes.includes(value as LanguageCode)
+}
+
+export const learningSectionLabels: Record<
+  LanguageCode,
+  Partial<Record<LearningItemType, LearningSectionMeta>>
+> = {
+  bn: {
+    vowel: {
+      title: "স্বরবর্ণ",
+      subtitle: "Vowels",
+      accent: "from-sky-300 to-cyan-500",
+    },
+    consonant: {
+      title: "ব্যঞ্জনবর্ণ",
+      subtitle: "Consonants",
+      accent: "from-emerald-300 to-green-500",
+    },
+    number: {
+      title: "সংখ্যা",
+      subtitle: "Numbers",
+      accent: "from-amber-300 to-orange-500",
+    },
+    punctuation: {
+      title: "যতিচিহ্ন",
+      subtitle: "Punctuation",
+      accent: "from-violet-300 to-purple-500",
+    },
+  },
+  en: {
+    letter: {
+      title: "Letters",
+      subtitle: "A to Z",
+      accent: "from-sky-300 to-cyan-500",
+    },
+    number: {
+      title: "Numbers",
+      subtitle: "0 to 9",
+      accent: "from-amber-300 to-orange-500",
+    },
+    punctuation: {
+      title: "Punctuation",
+      subtitle: "Stops, pauses and questions",
+      accent: "from-violet-300 to-purple-500",
+    },
+  },
+  ar: {
+    letter: {
+      title: "الحروف",
+      subtitle: "Arabic Letters",
+      accent: "from-emerald-300 to-teal-500",
+    },
+    number: {
+      title: "الأرقام",
+      subtitle: "Arabic Numbers",
+      accent: "from-amber-300 to-orange-500",
+    },
+    punctuation: {
+      title: "علامات الترقيم",
+      subtitle: "Arabic Punctuation",
+      accent: "from-violet-300 to-purple-500",
+    },
+  },
 }
 
 const bnAnimalPool: AnimalSeed[] = [
@@ -110,7 +186,7 @@ const arAnimalPool: AnimalSeed[] = [
   { name: "نمر", pronunciation: "namir", banglaPronunciation: "নামির", meaningBn: "বাঘ", meaningEn: "Tiger", emoji: "🐯" },
 ]
 
-const bnLetters: LetterSeed[] = [
+const bnAlphabetSeeds: LearningItemSeed[] = [
   l("অ", "aw", "অ", "অজগর", "বড় সাপ", "Python", "🐍", w("অজগর", "বড় সাপ", "Python", "🐍"), w("অমল", "পরিষ্কার", "Pure", "✨"), "অ দিয়ে অজগর আসে,\nনরম ঘাসে চুপটি বসে।"),
   l("আ", "aa", "আ", "আম", "মিষ্টি ফল", "Mango", "🥭", w("আম", "মিষ্টি ফল", "Mango", "🥭"), w("আকাশ", "নীল আকাশ", "Sky", "☁️"), "আ দিয়ে আম মিঠে,\nখেয়ে হাসি ফুটে।"),
   l("ই", "i", "ই", "ইঁদুর", "ছোট প্রাণী", "Mouse", "🐭", w("ইঁদুর", "ছোট প্রাণী", "Mouse", "🐭"), w("ইলিশ", "বাংলাদেশের মাছ", "Hilsa", "🐟"), "ই দিয়ে ইঁদুর দৌড়ায়,\nগর্ত দেখে ভেতর যায়।"),
@@ -163,7 +239,7 @@ const bnLetters: LetterSeed[] = [
   l("ঁ", "chandrabindu", "ঁ", "চাঁদ", "রাতের আলো", "Moon", "🌙", w("চাঁদ", "রাতের আলো", "Moon", "🌙"), w("হাঁস", "পানির পাখি", "Duck", "🦆"), "ঁ থাকে চাঁদের মাথায়,\nহাঁস ভাসে পুকুর পাতায়।"),
 ]
 
-const enLetters: LetterSeed[] = [
+const enAlphabetSeeds: LearningItemSeed[] = [
   en("A", "a", "ay", "এ", "Apple", "আপেল", "Apple", "🍎", "Ant", "পিঁপড়া", "Ant", "🐜"),
   en("B", "b", "bee", "বি", "Bear", "ভালুক", "Bear", "🐻", "Ball", "বল", "Ball", "⚽"),
   en("C", "c", "see", "সি", "Cat", "বিড়াল", "Cat", "🐱", "Cup", "কাপ", "Cup", "☕"),
@@ -192,7 +268,7 @@ const enLetters: LetterSeed[] = [
   en("Z", "z", "zee", "জেড", "Zebra", "জেব্রা", "Zebra", "🦓", "Zoo", "চিড়িয়াখানা", "Zoo", "🏞️"),
 ]
 
-const arLetters: LetterSeed[] = [
+const arAlphabetSeeds: LearningItemSeed[] = [
   ar("ا", "alif", "alif", "আলিফ", "أسد", "সিংহ", "Lion", "🦁", "أرنب", "খরগোশ", "Rabbit", "🐰"),
   ar("ب", "baa", "baa", "বা", "بطة", "হাঁস", "Duck", "🦆", "بقرة", "গরু", "Cow", "🐄"),
   ar("ت", "taa", "taa", "তা", "تمساح", "কুমির", "Crocodile", "🐊", "تفاح", "আপেল", "Apple", "🍎"),
@@ -223,27 +299,120 @@ const arLetters: LetterSeed[] = [
   ar("ي", "yaa", "yaa", "ইয়া", "يد", "হাত", "Hand", "✋", "يمامة", "ঘুঘু", "Dove", "🕊️"),
 ]
 
-export const letters: Letter[] = [
-  ...createLetters("bn", bnLetters, bnAnimalPool),
-  ...createLetters("en", enLetters, enAnimalPool),
-  ...createLetters("ar", arLetters, arAnimalPool),
+const bnNumbers: LearningItemSeed[] = [
+  simple("০", "0", "শূন্য", "শূন্য", "Zero", "0", "0", "🔵", "number"),
+  simple("১", "1", "এক", "এক", "One", "1", "1", "🟡", "number"),
+  simple("২", "2", "দুই", "দুই", "Two", "2", "2", "🟢", "number"),
+  simple("৩", "3", "তিন", "তিন", "Three", "3", "3", "🟣", "number"),
+  simple("৪", "4", "চার", "চার", "Four", "4", "4", "🟠", "number"),
+  simple("৫", "5", "পাঁচ", "পাঁচ", "Five", "5", "5", "🔴", "number"),
+  simple("৬", "6", "ছয়", "ছয়", "Six", "6", "6", "🟤", "number"),
+  simple("৭", "7", "সাত", "সাত", "Seven", "7", "7", "⚪", "number"),
+  simple("৮", "8", "আট", "আট", "Eight", "8", "8", "🟦", "number"),
+  simple("৯", "9", "নয়", "নয়", "Nine", "9", "9", "🟧", "number"),
 ]
 
-export function getLettersByLanguage(language: LanguageCode) {
-  return letters
-    .filter((letter) => letter.language === language && letter.status === "published")
-    .sort((a, b) => a.order - b.order)
+const enNumbers: LearningItemSeed[] = [
+  simple("0", "0", "zero", "জিরো", "Zero", "শূন্য", "Zero", "🔵", "number"),
+  simple("1", "1", "one", "ওয়ান", "One", "এক", "One", "🟡", "number"),
+  simple("2", "2", "two", "টু", "Two", "দুই", "Two", "🟢", "number"),
+  simple("3", "3", "three", "থ্রি", "Three", "তিন", "Three", "🟣", "number"),
+  simple("4", "4", "four", "ফোর", "Four", "চার", "Four", "🟠", "number"),
+  simple("5", "5", "five", "ফাইভ", "Five", "পাঁচ", "Five", "🔴", "number"),
+  simple("6", "6", "six", "সিক্স", "Six", "ছয়", "Six", "🟤", "number"),
+  simple("7", "7", "seven", "সেভেন", "Seven", "সাত", "Seven", "⚪", "number"),
+  simple("8", "8", "eight", "এইট", "Eight", "আট", "Eight", "🟦", "number"),
+  simple("9", "9", "nine", "নাইন", "Nine", "নয়", "Nine", "🟧", "number"),
+]
+
+const arNumbers: LearningItemSeed[] = [
+  simple("٠", "0", "sifr", "সিফর", "صفر", "শূন্য", "Zero", "🔵", "number"),
+  simple("١", "1", "wahid", "ওয়াহিদ", "واحد", "এক", "One", "🟡", "number"),
+  simple("٢", "2", "ithnan", "ইসনান", "اثنان", "দুই", "Two", "🟢", "number"),
+  simple("٣", "3", "thalatha", "সালাসা", "ثلاثة", "তিন", "Three", "🟣", "number"),
+  simple("٤", "4", "arbaa", "আরবা", "أربعة", "চার", "Four", "🟠", "number"),
+  simple("٥", "5", "khamsa", "খামসা", "خمسة", "পাঁচ", "Five", "🔴", "number"),
+  simple("٦", "6", "sitta", "সিত্তা", "ستة", "ছয়", "Six", "🟤", "number"),
+  simple("٧", "7", "sabaa", "সাবা", "سبعة", "সাত", "Seven", "⚪", "number"),
+  simple("٨", "8", "thamaniya", "সামানিয়া", "ثمانية", "আট", "Eight", "🟦", "number"),
+  simple("٩", "9", "tisaa", "তিসা", "تسعة", "নয়", "Nine", "🟧", "number"),
+]
+
+const bnPunctuation: LearningItemSeed[] = [
+  simple("।", "dari", "দাঁড়ি", "দাঁড়ি", "বাক্য শেষ", "বাক্য শেষের চিহ্ন", "Full stop", "⏹️", "punctuation"),
+  simple("॥", "double-dari", "ডবল দাঁড়ি", "ডবল দাঁড়ি", "ছড়া শেষ", "ছড়া বা শ্লোকের শেষ", "Double full stop", "⏸️", "punctuation"),
+  simple(",", "comma", "কমা", "কমা", "একটু থামি", "ছোট বিরতি", "Comma", "↘️", "punctuation"),
+  simple(";", "semicolon", "সেমিকোলন", "সেমিকোলন", "মাঝারি বিরতি", "মাঝারি বিরতি", "Semicolon", "⤵️", "punctuation"),
+  simple(":", "colon", "কোলন", "কোলন", "তালিকা শুরু", "তালিকার আগে", "Colon", "📋", "punctuation"),
+  simple("? !", "question-exclamation", "প্রশ্ন ও বিস্ময়", "প্রশ্ন ও বিস্ময়", "প্রশ্ন আর আশ্চর্য", "প্রশ্ন ও বিস্ময়ের চিহ্ন", "Question and exclamation", "❔", "punctuation"),
+  simple(".", "period", "ফুল স্টপ", "ফুল স্টপ", "বাক্য শেষ", "ইংরেজি বাক্য শেষ", "Period", "⏹️", "punctuation"),
+  simple("—", "dash", "ড্যাশ", "ড্যাশ", "বিরতি রেখা", "দীর্ঘ বিরতি", "Dash", "➖", "punctuation"),
+  simple("“”", "double-quotes", "উদ্ধৃতি", "উদ্ধৃতি", "কার কথা", "উদ্ধৃতির চিহ্ন", "Double quotes", "💬", "punctuation"),
+  simple("‘’", "single-quotes", "একক উদ্ধৃতি", "একক উদ্ধৃতি", "ছোট উদ্ধৃতি", "একক উদ্ধৃতির চিহ্ন", "Single quotes", "💬", "punctuation"),
+  simple("( )", "parentheses", "বন্ধনী", "বন্ধনী", "ভেতরের কথা", "বন্ধনীর চিহ্ন", "Parentheses", "🧩", "punctuation"),
+  simple("...", "ellipsis", "তিন বিন্দু", "তিন বিন্দু", "আরও আছে", "অসম্পূর্ণ ভাব", "Ellipsis", "💭", "punctuation"),
+]
+
+const enPunctuation: LearningItemSeed[] = [
+  simple(".", "period", "period", "পিরিয়ড", "Period", "বাক্য শেষ", "Period", "⏹️", "punctuation"),
+  simple(",", "comma", "comma", "কমা", "Comma", "ছোট বিরতি", "Comma", "↘️", "punctuation"),
+  simple("?", "question-mark", "question mark", "কোয়েশ্চেন মার্ক", "Question mark", "প্রশ্নের চিহ্ন", "Question mark", "❔", "punctuation"),
+  simple("!", "exclamation-mark", "exclamation mark", "এক্সক্লেমেশন মার্ক", "Exclamation mark", "বিস্ময়ের চিহ্ন", "Exclamation mark", "❕", "punctuation"),
+  simple(";", "semicolon", "semicolon", "সেমিকোলন", "Semicolon", "মাঝারি বিরতি", "Semicolon", "⤵️", "punctuation"),
+  simple(":", "colon", "colon", "কোলন", "Colon", "তালিকার আগে", "Colon", "📋", "punctuation"),
+]
+
+const arPunctuation: LearningItemSeed[] = [
+  simple("،", "comma", "fasila", "ফাসিলা", "فاصلة", "কমা", "Comma", "↘️", "punctuation"),
+  simple("؛", "semicolon", "fasila-manquta", "ফাসিলা মানকুতা", "فاصلة منقوطة", "সেমিকোলন", "Semicolon", "⤵️", "punctuation"),
+  simple("؟", "question-mark", "alamatu istifham", "আলামাতু ইস্তিফহাম", "علامة استفهام", "প্রশ্নবোধক", "Question mark", "❔", "punctuation"),
+  simple(".", "period", "nuqta", "নুকতা", "نقطة", "বাক্য শেষ", "Period", "⏹️", "punctuation"),
+  simple("!", "exclamation-mark", "taajjub", "তাআজ্জুব", "تعجب", "বিস্ময়বোধক", "Exclamation mark", "❕", "punctuation"),
+  simple(":", "colon", "nuqtatan", "নুকতাতান", "نقطتان", "কোলন", "Colon", "📋", "punctuation"),
+]
+
+export const learningTypeOrder: LearningItemType[] = [
+  "vowel",
+  "consonant",
+  "letter",
+  "number",
+  "punctuation",
+]
+
+export const learningItems: LearningItem[] = [
+  ...createLearningItems("bn", [...bnAlphabetSeeds, ...bnNumbers, ...bnPunctuation], bnAnimalPool),
+  ...createLearningItems("en", [...enAlphabetSeeds, ...enNumbers, ...enPunctuation], enAnimalPool),
+  ...createLearningItems("ar", [...arAlphabetSeeds, ...arNumbers, ...arPunctuation], arAnimalPool),
+]
+
+export function getLearningItemsByLanguage(language: LanguageCode) {
+  return learningItems
+    .filter((item) => item.language === language && item.status === "published")
+    .sort((a, b) => {
+      const typeSort = learningTypeOrder.indexOf(a.type) - learningTypeOrder.indexOf(b.type)
+      return typeSort || a.order - b.order
+    })
 }
 
-export function getLetterBySlug(language: LanguageCode, slug: string) {
-  return getLettersByLanguage(language).find((letter) => letter.slug === slug)
+export function getLearningItemBySlug(language: LanguageCode, slug: string) {
+  return getLearningItemsByLanguage(language).find((item) => item.slug === slug)
+}
+
+export function getLearningItemSections(language: LanguageCode) {
+  return learningTypeOrder
+    .map((type) => ({
+      type,
+      meta: learningSectionLabels[language][type],
+      items: getLearningItemsByLanguage(language).filter((item) => item.type === type),
+    }))
+    .filter((section) => section.meta && section.items.length > 0)
 }
 
 export function getAnimalsByLanguage(language: LanguageCode): AnimalItem[] {
   const animals = new Map<string, AnimalItem>()
 
-  for (const letter of getLettersByLanguage(language)) {
-    for (const animal of letter.animals) {
+  for (const item of getLearningItemsByLanguage(language)) {
+    for (const animal of item.animals) {
       animals.set(animal.name, animal)
     }
   }
@@ -251,18 +420,24 @@ export function getAnimalsByLanguage(language: LanguageCode): AnimalItem[] {
   return Array.from(animals.values())
 }
 
-function createLetters(
+function createLearningItems(
   language: LanguageCode,
-  seeds: LetterSeed[],
+  seeds: LearningItemSeed[],
   animalPool: AnimalSeed[]
-): Letter[] {
+): LearningItem[] {
+  const typeCounts = new Map<LearningItemType, number>()
+
   return seeds.map((seed, index) => {
-    const order = index + 1
+    const type = seed.type ?? getDefaultItemType(language, seed, index)
+    const order = (typeCounts.get(type) ?? 0) + 1
+    typeCounts.set(type, order)
+
     const animals = [animalPool[index % animalPool.length], animalPool[(index + 1) % animalPool.length]]
 
     return {
       language,
-      letter: seed.letter,
+      type,
+      symbol: seed.symbol,
       slug: seed.slug,
       order,
       pronunciation: seed.pronunciation,
@@ -273,14 +448,30 @@ function createLetters(
       image: imageAsset(seed.emoji, seed.exampleWord),
       words: seed.words.map(toWordItem),
       animals: animals.map(toAnimalItem),
-      rhymes: [{ title: `${seed.letter} ছড়া`, text: seed.rhyme }],
+      rhymes: [{ title: `${seed.symbol} ছড়া`, text: seed.rhyme }],
       status: "published",
     }
   })
 }
 
+function getDefaultItemType(
+  language: LanguageCode,
+  seed: LearningItemSeed,
+  index: number
+): LearningItemType {
+  if (language === "bn") {
+    if (index < 11) {
+      return "vowel"
+    }
+
+    return "consonant"
+  }
+
+  return "letter"
+}
+
 function l(
-  letter: string,
+  symbol: string,
   slug: string,
   pronunciation: string,
   exampleWord: string,
@@ -290,9 +481,9 @@ function l(
   firstWord: WordSeed,
   secondWord: WordSeed,
   rhyme: string
-): LetterSeed {
+): LearningItemSeed {
   return {
-    letter,
+    symbol,
     slug,
     pronunciation,
     banglaPronunciation: pronunciation,
@@ -306,7 +497,7 @@ function l(
 }
 
 function en(
-  letter: string,
+  symbol: string,
   slug: string,
   pronunciation: string,
   banglaPronunciation: string,
@@ -318,9 +509,9 @@ function en(
   secondMeaningBn: string,
   secondMeaningEn: string,
   secondEmoji: string
-): LetterSeed {
+): LearningItemSeed {
   return {
-    letter,
+    symbol,
     slug,
     pronunciation,
     banglaPronunciation,
@@ -332,12 +523,12 @@ function en(
       w(exampleWord, meaningBn, meaningEn, emoji, pronunciation, banglaPronunciation),
       w(secondWord, secondMeaningBn, secondMeaningEn, secondEmoji),
     ],
-    rhyme: `${letter} is for ${exampleWord}, learn it today,\n${letter} is for ${secondWord}, say it and play.`,
+    rhyme: `${symbol} is for ${exampleWord}, learn it today,\n${symbol} is for ${secondWord}, say it and play.`,
   }
 }
 
 function ar(
-  letter: string,
+  symbol: string,
   slug: string,
   pronunciation: string,
   banglaPronunciation: string,
@@ -349,9 +540,9 @@ function ar(
   secondMeaningBn: string,
   secondMeaningEn: string,
   secondEmoji: string
-): LetterSeed {
+): LearningItemSeed {
   return {
-    letter,
+    symbol,
     slug,
     pronunciation,
     banglaPronunciation,
@@ -363,7 +554,36 @@ function ar(
       w(exampleWord, meaningBn, meaningEn, emoji, pronunciation, banglaPronunciation),
       w(secondWord, secondMeaningBn, secondMeaningEn, secondEmoji),
     ],
-    rhyme: `${letter} مثل ${exampleWord}\n${letter} مثل ${secondWord}`,
+    rhyme: `${symbol} مثل ${exampleWord}\n${symbol} مثل ${secondWord}`,
+  }
+}
+
+function simple(
+  symbol: string,
+  slug: string,
+  pronunciation: string,
+  banglaPronunciation: string,
+  exampleWord: string,
+  exampleWordMeaningBn: string,
+  exampleWordMeaningEn: string,
+  emoji: string,
+  type: LearningItemType
+): LearningItemSeed {
+  return {
+    symbol,
+    slug,
+    pronunciation,
+    banglaPronunciation,
+    exampleWord,
+    exampleWordMeaningBn,
+    exampleWordMeaningEn,
+    emoji,
+    type,
+    words: [
+      w(exampleWord, exampleWordMeaningBn, exampleWordMeaningEn, emoji, pronunciation, banglaPronunciation),
+      w(symbol, exampleWordMeaningBn, exampleWordMeaningEn, emoji, pronunciation, banglaPronunciation),
+    ],
+    rhyme: `${symbol} দেখি, ${exampleWord} বলি,\nখেলতে খেলতে শিখে চলি।`,
   }
 }
 

@@ -1,7 +1,7 @@
 import { AudioButton } from "@/components/learning/AudioButton"
 import { LearningImage } from "@/components/learning/LearningImage"
 import { Card } from "@/components/ui/card"
-import type { AnimalItem, LanguageCode } from "@/src/types/content"
+import type { AnimalItem, LanguageCode } from "@/types/content"
 
 interface AnimalCardProps {
   animal: AnimalItem

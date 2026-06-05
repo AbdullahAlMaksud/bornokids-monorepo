@@ -1,5 +1,5 @@
-import { AudioButton } from "@/components/learning/AudioButton"
-import { LearningImage } from "@/components/learning/LearningImage"
+import { AudioButton } from "./audio-button"
+import { LearningImage } from "./learning-image"
 import { Card } from "@/components/ui/card"
 import type { AnimalItem, LanguageCode } from "@/types/content"
 
@@ -11,8 +11,8 @@ interface AnimalCardProps {
 export function AnimalCard({ animal, language }: AnimalCardProps) {
   const pronunciation =
     language === "bn"
-      ? animal.banglaPronunciation ?? animal.name
-      : animal.banglaPronunciation ?? animal.pronunciation
+      ? (animal.banglaPronunciation ?? animal.name)
+      : (animal.banglaPronunciation ?? animal.pronunciation)
 
   return (
     <Card className="overflow-hidden border-4 border-white bg-white/90 shadow-lg shadow-slate-900/6 transition duration-200 hover:-translate-y-1 hover:shadow-xl">
@@ -26,14 +26,16 @@ export function AnimalCard({ animal, language }: AnimalCardProps) {
       </div>
       <div className="space-y-3 p-5">
         <h3 className="text-3xl font-black text-slate-950">{animal.name}</h3>
-        <p className="text-lg font-bold text-primary">
-          {pronunciation}
-        </p>
+        <p className="text-lg font-bold text-primary">{pronunciation}</p>
         <p className="text-base font-semibold text-muted-foreground">
           {animal.meaningBn}
           {animal.meaningEn ? ` / ${animal.meaningEn}` : ""}
         </p>
-        <AudioButton audio={animal.audio} text={animal.name} language={language} />
+        <AudioButton
+          audio={animal.audio}
+          text={animal.name}
+          language={language}
+        />
       </div>
     </Card>
   )

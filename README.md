@@ -100,26 +100,40 @@ The current UI shows `অডিও আসছে` until an `audio.url` exists.
 Install dependencies:
 
 ```bash
-npm install
+bun install
 ```
 
 Run locally:
 
 ```bash
-npm run dev
+bun run dev
 ```
 
 Validate:
 
 ```bash
-npm run typecheck
-npm run lint
-npm run build
+bun run validate
+bun run build
 ```
+
+Run individual checks:
+
+```bash
+bun run lint
+bun run typecheck
+bun run test
+```
+
+Git validation:
+
+- `pre-commit` runs `lint-staged`.
+- `commit-msg` runs Commitlint with Conventional Commits.
+- Use commit messages like `feat: add alphabet detail screen` or `fix: improve mobile layout`.
 
 ## Tech Stack
 
 - Next.js App Router
+- Bun
 - TypeScript
 - Tailwind CSS
 - shadcn/ui-style components

@@ -17,7 +17,10 @@ const previewSymbols: Record<LanguageCode, string[]> = {
   ar: ["ا", "١", "؟"],
 }
 
-export function LanguageCard({ language, href = `/learn/${language}` }: LanguageCardProps) {
+export function LanguageCard({
+  language,
+  href = language === "bn" ? "/" : `/?language=${language}`,
+}: LanguageCardProps) {
   const meta = languageLabels[language]
 
   return (
@@ -31,15 +34,21 @@ export function LanguageCard({ language, href = `/learn/${language}` }: Language
         <div className="flex h-full flex-col justify-between gap-8">
           <div className="flex items-start justify-between gap-4">
             <div>
-              <p className="text-sm font-black uppercase text-slate-700/70">{meta.name}</p>
-              <h3 className="mt-1 text-4xl font-black text-slate-900">{meta.nativeName}</h3>
+              <p className="text-sm font-black text-slate-700/70 uppercase">
+                {meta.name}
+              </p>
+              <h3 className="mt-1 text-4xl font-black text-slate-900">
+                {meta.nativeName}
+              </h3>
             </div>
             <span className="grid size-12 place-items-center rounded-full bg-white/80 text-slate-900 transition group-hover:translate-x-1">
               <ArrowRight className="size-6" aria-hidden="true" />
             </span>
           </div>
           <div className="flex items-end justify-between gap-4">
-            <p className="max-w-44 text-lg font-extrabold leading-7 text-slate-800">{meta.tagline}</p>
+            <p className="max-w-44 text-lg leading-7 font-extrabold text-slate-800">
+              {meta.tagline}
+            </p>
             <div className="flex -space-x-3" dir={meta.direction}>
               {previewSymbols[language].map((symbol) => (
                 <span

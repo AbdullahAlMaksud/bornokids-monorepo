@@ -68,8 +68,8 @@ export function LearningDetailFlipStage({
   }
 
   return (
-    <section className="flex min-h-0 flex-col rounded-[1.65rem] border-2 border-sky-200 bg-white/88 p-4 shadow-2xl shadow-sky-200/60 backdrop-blur lg:h-full lg:p-5 xl:p-6">
-      <div className="group relative block h-[calc(100svh-15.75rem)] min-h-[500px] w-full [perspective:1800px] lg:h-auto lg:min-h-0 lg:flex-1">
+    <section className="flex min-h-0 flex-col rounded-[1.25rem] border-2 border-sky-200 bg-white/88 p-3 shadow-2xl shadow-sky-200/60 backdrop-blur sm:rounded-[1.65rem] sm:p-4 lg:h-full lg:p-5 xl:p-6">
+      <div className="group relative block h-[820px] w-full [perspective:1800px] sm:h-[760px] lg:h-auto lg:min-h-0 lg:flex-1">
         <div
           className={cn(
             "relative h-full w-full rounded-[1.5rem] transition-transform duration-700 [transform-style:preserve-3d]",
@@ -95,14 +95,14 @@ export function LearningDetailFlipStage({
           type="button"
           onClick={() => setIsFlipped((value) => !value)}
           aria-pressed={isFlipped}
-          className="absolute right-4 top-4 z-20 flex items-center gap-2 rounded-full bg-white/90 px-4 py-2 text-sm font-black text-pink-600 shadow-lg transition hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-pink-300"
+          className="absolute top-4 right-4 z-20 flex items-center gap-2 rounded-full bg-white/90 px-4 py-2 text-sm font-black text-pink-600 shadow-lg transition hover:-translate-y-0.5 focus-visible:ring-4 focus-visible:ring-pink-300 focus-visible:outline-none"
         >
           <Rotate3D className="size-4" aria-hidden="true" />
           {isFlipped ? "বর্ণে ফিরো" : "ছড়া দেখো"}
         </button>
       </div>
 
-      <div className="mt-4 grid gap-5 md:grid-cols-2 xl:gap-7">
+      <div className="mt-3 grid gap-3 sm:mt-4 md:grid-cols-2 xl:gap-7">
         <NavButton item={previous} label="আগের বর্ণ" direction="left" />
         <NavButton item={next} label="পরের বর্ণ" direction="right" />
       </div>
@@ -135,12 +135,12 @@ function FrontFace({
     <div
       aria-hidden={!isActive}
       className={cn(
-        "absolute inset-0 grid overflow-hidden rounded-[1.5rem] bg-white [backface-visibility:hidden] lg:grid-cols-[minmax(500px,1.18fr)_minmax(360px,0.82fr)] xl:grid-cols-[minmax(620px,1.2fr)_minmax(390px,0.8fr)]",
+        "absolute inset-0 grid grid-rows-[360px_1fr] overflow-hidden rounded-[1.1rem] bg-white [backface-visibility:hidden] sm:grid-rows-[390px_1fr] sm:rounded-[1.5rem] lg:grid-cols-[minmax(500px,1.18fr)_minmax(360px,0.82fr)] lg:grid-rows-none xl:grid-cols-[minmax(620px,1.2fr)_minmax(390px,0.8fr)]",
         isActive ? "pointer-events-auto" : "pointer-events-none"
       )}
     >
-      <div className="min-h-0 rounded-[1.4rem] bg-amber-50 p-3 shadow-inner lg:p-4 xl:p-5">
-        <div className="relative h-[72%] overflow-hidden rounded-3xl bg-sky-100 lg:h-[78%]">
+      <div className="min-h-0 rounded-[1rem] bg-amber-50 p-2 shadow-inner sm:rounded-[1.4rem] sm:p-3 lg:p-4 xl:p-5">
+        <div className="relative h-[76%] overflow-hidden rounded-2xl bg-sky-100 sm:rounded-3xl lg:h-[78%]">
           <Image
             src={sceneImage}
             alt={`${item.exampleWord} ছবি`}
@@ -153,13 +153,13 @@ function FrontFace({
             type="button"
             onClick={onOpenImage}
             aria-label="ছবি বড় করে দেখো"
-            className="absolute right-4 top-4 grid size-12 place-items-center rounded-full bg-amber-100/95 text-amber-900 shadow-lg transition hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-200"
+            className="absolute top-3 right-3 grid size-10 place-items-center rounded-full bg-amber-100/95 text-amber-900 shadow-lg transition hover:-translate-y-0.5 focus-visible:ring-4 focus-visible:ring-amber-200 focus-visible:outline-none sm:top-4 sm:right-4 sm:size-12"
           >
             <Maximize2 className="size-6" aria-hidden="true" />
           </button>
         </div>
 
-        <div className="mt-3 grid grid-cols-[36px_1fr_36px] items-center gap-2">
+        <div className="mt-2 grid grid-cols-[34px_1fr_34px] items-center gap-2 sm:mt-3 sm:grid-cols-[36px_1fr_36px]">
           <RoundArrow direction="left" />
           <div className="grid grid-cols-4 gap-2">
             {[0, 1, 2, 3].map((thumb) => (
@@ -184,28 +184,33 @@ function FrontFace({
         </div>
       </div>
 
-      <div className="relative flex min-h-0 flex-col items-center justify-center px-6 py-4 text-center xl:px-8">
+      <div className="relative flex min-h-0 flex-col items-center justify-center px-3 py-4 text-center sm:px-6 xl:px-8">
         <Stars />
-        <div className="font-heading text-[8.5rem] font-black leading-none text-pink-600 drop-shadow-[0_4px_0_rgba(255,255,255,1)] sm:text-[10rem] lg:text-[11.5rem]">
+        <div className="font-heading text-[6.5rem] leading-none font-black text-pink-600 drop-shadow-[0_4px_0_rgba(255,255,255,1)] sm:text-[8.5rem] lg:text-[11.5rem]">
           {item.symbol}
         </div>
-        <p className="mt-1 text-2xl font-black text-slate-700 lg:text-3xl">
-          উচ্চারণ: <span className="text-pink-600">{item.banglaPronunciation ?? item.pronunciation}</span>
+        <p className="mt-1 text-xl font-black text-slate-700 sm:text-2xl lg:text-3xl">
+          উচ্চারণ:{" "}
+          <span className="text-pink-600">
+            {item.banglaPronunciation ?? item.pronunciation}
+          </span>
         </p>
-        <div className="mt-4 rounded-3xl border-2 border-dashed border-pink-300 bg-white/80 px-8 py-4 text-3xl font-black text-slate-700 lg:text-4xl xl:px-10">
-          <span className="text-pink-600">{item.symbol}</span> তে {item.exampleWord}
+        <div className="mt-3 rounded-2xl border-2 border-dashed border-pink-300 bg-white/80 px-5 py-3 text-2xl font-black text-slate-700 sm:mt-4 sm:rounded-3xl sm:px-8 sm:py-4 sm:text-3xl lg:text-4xl xl:px-10">
+          <span className="text-pink-600">{item.symbol}</span> তে{" "}
+          {item.exampleWord}
         </div>
         <button
           type="button"
-          className="mt-5 flex h-14 items-center justify-center gap-3 rounded-full bg-pink-500 px-7 text-xl font-black text-white shadow-xl shadow-pink-300/70 transition hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-pink-300 lg:h-16 lg:text-2xl"
+          className="mt-4 flex h-12 items-center justify-center gap-2 rounded-full bg-pink-500 px-5 text-lg font-black text-white shadow-xl shadow-pink-300/70 transition hover:-translate-y-0.5 focus-visible:ring-4 focus-visible:ring-pink-300 focus-visible:outline-none sm:mt-5 sm:h-14 sm:gap-3 sm:px-7 sm:text-xl lg:h-16 lg:text-2xl"
         >
           <Volume2 className="size-8" aria-hidden="true" />
           উচ্চারণ শুনো
         </button>
-        <div className="mt-4 flex items-center gap-3 rounded-2xl border border-amber-200 bg-amber-50 px-5 py-3 text-lg font-black text-amber-900 shadow-sm lg:text-xl">
+        <div className="mt-3 flex items-center gap-2 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-base font-black text-amber-900 shadow-sm sm:mt-4 sm:gap-3 sm:px-5 sm:text-lg lg:text-xl">
           <span className="text-3xl">💡</span>
           <span>
-            <span className="text-pink-600">{item.symbol}</span> একটি {sectionTitle}
+            <span className="text-pink-600">{item.symbol}</span> একটি{" "}
+            {sectionTitle}
           </span>
         </div>
       </div>
@@ -228,11 +233,11 @@ function BackFace({
     <div
       aria-hidden={!isActive}
       className={cn(
-        "absolute inset-0 overflow-hidden rounded-[1.5rem] border-4 border-pink-200 bg-pink-50 p-5 shadow-xl shadow-pink-200/70 [backface-visibility:hidden] [transform:rotateY(180deg)] lg:p-6",
+        "absolute inset-0 [transform:rotateY(180deg)] overflow-hidden rounded-[1.1rem] border-4 border-pink-200 bg-pink-50 p-3 shadow-xl shadow-pink-200/70 [backface-visibility:hidden] sm:rounded-[1.5rem] sm:p-5 lg:p-6",
         isActive ? "pointer-events-auto" : "pointer-events-none"
       )}
     >
-      <div className="absolute left-0 top-10 space-y-7">
+      <div className="absolute top-10 left-0 space-y-7">
         {[0, 1, 2, 3].map((ring) => (
           <span
             key={ring}
@@ -241,7 +246,7 @@ function BackFace({
         ))}
       </div>
 
-      <div className="grid h-full min-h-0 gap-5 pl-9 lg:grid-cols-[minmax(420px,0.92fr)_minmax(0,1.08fr)] xl:grid-cols-[minmax(520px,0.95fr)_minmax(0,1.05fr)]">
+      <div className="grid h-full min-h-0 grid-rows-[330px_1fr] gap-4 pl-4 sm:grid-rows-[360px_1fr] sm:gap-5 sm:pl-9 lg:grid-cols-[minmax(420px,0.92fr)_minmax(0,1.08fr)] lg:grid-rows-none xl:grid-cols-[minmax(520px,0.95fr)_minmax(0,1.05fr)]">
         <div className="relative min-h-0 overflow-hidden rounded-[1.35rem] bg-white shadow-inner">
           <Image
             src={sceneImage}
@@ -252,26 +257,28 @@ function BackFace({
           />
         </div>
 
-        <div className="relative flex min-h-0 flex-col justify-center rounded-[1.35rem] bg-white/80 px-5 py-6 lg:px-8">
+        <div className="relative flex min-h-0 flex-col justify-center rounded-[1.35rem] bg-white/80 px-4 py-5 lg:px-8">
           <button
             type="button"
-            className="absolute right-5 top-5 z-10 flex h-12 items-center justify-center gap-2 rounded-full bg-pink-500 px-5 text-lg font-black text-white shadow-xl shadow-pink-300/70 transition hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-pink-300 lg:h-14 lg:text-xl"
+            className="absolute top-3 right-3 z-10 flex h-10 items-center justify-center gap-2 rounded-full bg-pink-500 px-4 text-sm font-black text-white shadow-xl shadow-pink-300/70 transition hover:-translate-y-0.5 focus-visible:ring-4 focus-visible:ring-pink-300 focus-visible:outline-none sm:top-5 sm:right-5 sm:h-12 sm:text-lg lg:h-14 lg:text-xl"
           >
             <Volume2 className="size-7" aria-hidden="true" />
             ছড়া শুনো
           </button>
 
-          <div className="flex items-center gap-8">
-            <div className="relative grid size-24 shrink-0 place-items-center rounded-full bg-pink-500 text-white shadow-xl shadow-pink-300/70 ring-[16px] ring-pink-200">
-              <Volume2 className="size-11" aria-hidden="true" />
-              <span className="absolute -right-9 -top-8 text-2xl">🎵</span>
-              <span className="absolute -left-6 top-0 text-2xl">🎶</span>
+          <div className="flex items-center gap-5 sm:gap-8">
+            <div className="relative grid size-16 shrink-0 place-items-center rounded-full bg-pink-500 text-white shadow-xl ring-[10px] shadow-pink-300/70 ring-pink-200 sm:size-24 sm:ring-[16px]">
+              <Volume2 className="size-8 sm:size-11" aria-hidden="true" />
+              <span className="absolute -top-8 -right-9 text-2xl">🎵</span>
+              <span className="absolute top-0 -left-6 text-2xl">🎶</span>
             </div>
 
-            <div className="text-left text-3xl font-black leading-[1.55] text-slate-700 lg:text-4xl xl:text-[2.65rem]">
+            <div className="text-left text-2xl leading-[1.55] font-black text-slate-700 sm:text-3xl lg:text-4xl xl:text-[2.65rem]">
               {phrase.map((line, index) => (
                 <p key={line}>
-                  {index < 2 ? <span className="text-pink-600">{line.split(" ")[0]}</span> : null}
+                  {index < 2 ? (
+                    <span className="text-pink-600">{line.split(" ")[0]}</span>
+                  ) : null}
                   {index < 2 ? ` ${line.split(" ").slice(1).join(" ")}` : line}
                 </p>
               ))}
@@ -303,7 +310,7 @@ function ImageFullscreenDialog({
         type="button"
         aria-label="বন্ধ করো"
         onClick={onClose}
-        className="absolute right-5 top-5 grid size-12 place-items-center rounded-full bg-white text-slate-800 shadow-xl transition hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-pink-300"
+        className="absolute top-5 right-5 grid size-12 place-items-center rounded-full bg-white text-slate-800 shadow-xl transition hover:-translate-y-0.5 focus-visible:ring-4 focus-visible:ring-pink-300 focus-visible:outline-none"
       >
         <X className="size-7" aria-hidden="true" />
       </button>
@@ -331,18 +338,22 @@ function NavButton({
 
   return (
     <Link
-      href={`/learn/${item.language}/${item.slug}`}
+      href={`/letter-details/${item.slug}?language=${item.language}`}
       className={cn(
-        "flex h-16 items-center justify-center gap-4 rounded-full px-6 text-2xl font-black text-white shadow-xl transition hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-4 lg:h-20 lg:text-3xl xl:h-24",
+        "flex h-14 items-center justify-center gap-2 rounded-full px-4 text-lg font-black text-white shadow-xl transition hover:-translate-y-1 focus-visible:ring-4 focus-visible:outline-none sm:h-16 sm:gap-4 sm:px-6 sm:text-2xl lg:h-20 lg:text-3xl xl:h-24",
         isLeft
           ? "bg-gradient-to-r from-lime-500 to-lime-400 shadow-lime-300/70 focus-visible:ring-lime-200"
           : "bg-gradient-to-r from-sky-500 to-sky-400 shadow-sky-300/70 focus-visible:ring-sky-200"
       )}
     >
-      {isLeft ? <ArrowLeft className="size-9" aria-hidden="true" /> : null}
-      <span className="text-3xl">🐘</span>
+      {isLeft ? (
+        <ArrowLeft className="size-7 sm:size-9" aria-hidden="true" />
+      ) : null}
+      <span className="text-2xl sm:text-3xl">🐘</span>
       <span>{label}</span>
-      {!isLeft ? <ArrowRight className="size-9" aria-hidden="true" /> : null}
+      {!isLeft ? (
+        <ArrowRight className="size-7 sm:size-9" aria-hidden="true" />
+      ) : null}
     </Link>
   )
 }
@@ -352,7 +363,7 @@ function RoundArrow({ direction }: { direction: "left" | "right" }) {
     <button
       type="button"
       aria-label={direction === "left" ? "আগের ছবি" : "পরের ছবি"}
-      className="grid size-9 place-items-center rounded-full bg-pink-500 text-white shadow-lg shadow-pink-300/70 transition hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-pink-300"
+      className="grid size-9 place-items-center rounded-full bg-pink-500 text-white shadow-lg shadow-pink-300/70 transition hover:-translate-y-0.5 focus-visible:ring-4 focus-visible:ring-pink-300 focus-visible:outline-none"
     >
       {direction === "left" ? (
         <ChevronLeft className="size-6" aria-hidden="true" />
@@ -365,11 +376,14 @@ function RoundArrow({ direction }: { direction: "left" | "right" }) {
 
 function Stars() {
   return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 text-2xl">
-      <span className="absolute left-10 top-10 text-yellow-300">★</span>
-      <span className="absolute right-14 top-16 text-pink-400">✦</span>
-      <span className="absolute left-5 top-36 text-sky-300">✦</span>
-      <span className="absolute right-20 top-40 text-sky-400">✦</span>
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 text-2xl"
+    >
+      <span className="absolute top-10 left-10 text-yellow-300">★</span>
+      <span className="absolute top-16 right-14 text-pink-400">✦</span>
+      <span className="absolute top-36 left-5 text-sky-300">✦</span>
+      <span className="absolute top-40 right-20 text-sky-400">✦</span>
       <span className="absolute right-24 bottom-24 text-lime-400">✦</span>
     </div>
   )

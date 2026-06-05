@@ -13,7 +13,12 @@ interface AudioButtonProps {
   label?: string
 }
 
-export function AudioButton({ audio, text, language, label = "শুনুন" }: AudioButtonProps) {
+export function AudioButton({
+  audio,
+  text,
+  language,
+  label = "শুনুন",
+}: AudioButtonProps) {
   const [error, setError] = useState<string | null>(null)
   const hasAudio = Boolean(audio?.url)
 
@@ -41,7 +46,9 @@ export function AudioButton({ audio, text, language, label = "শুনুন" }
         <Volume2 className="size-5" aria-hidden="true" />
         {hasAudio ? label : "অডিও আসছে"}
       </Button>
-      {error ? <p className="text-sm font-bold text-destructive">{error}</p> : null}
+      {error ? (
+        <p className="text-sm font-bold text-destructive">{error}</p>
+      ) : null}
     </div>
   )
 }

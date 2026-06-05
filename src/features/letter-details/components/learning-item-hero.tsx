@@ -1,8 +1,8 @@
 import Link from "next/link"
 import { ArrowLeft } from "lucide-react"
 
-import { AudioButton } from "@/components/learning/AudioButton"
-import { LearningImage } from "@/components/learning/LearningImage"
+import { AudioButton } from "./audio-button"
+import { LearningImage } from "./learning-image"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { languageLabels } from "@/data/learning-items"
@@ -22,15 +22,23 @@ export function LearningItemHero({ item }: LearningItemHeroProps) {
     >
       <div className="grid gap-6 p-5 sm:p-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
         <div className="order-2 space-y-5 lg:order-1">
-          <Button asChild variant="secondary" className="rounded-full bg-white/75 font-black text-slate-900">
-            <Link href={`/learn/${item.language}`}>
+          <Button
+            asChild
+            variant="secondary"
+            className="rounded-full bg-white/75 font-black text-slate-900"
+          >
+            <Link href={`/?language=${item.language}#learning`}>
               <ArrowLeft className="size-4" aria-hidden="true" />
               সব শেখার বিষয়
             </Link>
           </Button>
           <div className="flex flex-wrap items-center gap-3">
-            <Badge className="bg-white/75 text-slate-900">{meta.banglaName}</Badge>
-            <Badge className="bg-white/75 text-slate-900">ধাপ {item.order}</Badge>
+            <Badge className="bg-white/75 text-slate-900">
+              {meta.banglaName}
+            </Badge>
+            <Badge className="bg-white/75 text-slate-900">
+              ধাপ {item.order}
+            </Badge>
           </div>
           <div className="flex items-end gap-5">
             <div className="grid size-32 place-items-center rounded-xl bg-slate-950 text-7xl font-black text-white shadow-xl sm:size-40 sm:text-8xl">
@@ -38,16 +46,20 @@ export function LearningItemHero({ item }: LearningItemHeroProps) {
             </div>
             <div className="pb-2">
               <p className="text-lg font-black text-slate-700">উচ্চারণ</p>
-              <h1 className="text-4xl font-black leading-none text-slate-950 sm:text-5xl">
+              <h1 className="text-4xl leading-none font-black text-slate-950 sm:text-5xl">
                 {item.banglaPronunciation ?? item.pronunciation}
               </h1>
             </div>
           </div>
           <div className="space-y-2">
-            <p className="text-xl font-black text-slate-700">যেমন: {item.exampleWord}</p>
+            <p className="text-xl font-black text-slate-700">
+              যেমন: {item.exampleWord}
+            </p>
             <p className="text-lg font-bold text-slate-700">
               {item.exampleWordMeaningBn}
-              {item.exampleWordMeaningEn ? ` / ${item.exampleWordMeaningEn}` : ""}
+              {item.exampleWordMeaningEn
+                ? ` / ${item.exampleWordMeaningEn}`
+                : ""}
             </p>
           </div>
           <AudioButton
@@ -60,7 +72,10 @@ export function LearningItemHero({ item }: LearningItemHeroProps) {
         <div className="order-1 lg:order-2">
           <div className="relative aspect-square overflow-hidden rounded-xl bg-white/65">
             {item.image ? (
-              <LearningImage asset={item.image} className="h-full w-full object-contain p-8" />
+              <LearningImage
+                asset={item.image}
+                className="h-full w-full object-contain p-8"
+              />
             ) : null}
           </div>
         </div>

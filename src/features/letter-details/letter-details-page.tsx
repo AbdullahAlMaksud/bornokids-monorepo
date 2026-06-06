@@ -136,14 +136,7 @@ function Decorations() {
 }
 
 function getSceneImage(item: LearningItem) {
-  if (
-    item.exampleWord.includes("হাতি") ||
-    item.exampleWordMeaningEn === "Elephant"
-  ) {
-    return "/images/detail/elephant-scene.svg"
-  }
-
-  return "/images/detail/elephant-scene.svg"
+  return item.image?.url || "/images/detail/elephant-scene.svg"
 }
 
 function getPhrase(item: LearningItem) {

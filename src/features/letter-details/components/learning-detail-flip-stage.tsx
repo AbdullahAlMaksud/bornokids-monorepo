@@ -36,6 +36,15 @@ export function LearningDetailFlipStage({
 }: LearningDetailFlipStageProps) {
   const [isFlipped, setIsFlipped] = useState(false)
   const [isImageOpen, setIsImageOpen] = useState(false)
+  const [activeSlideState, setActiveSlideState] = useState({
+    itemKey: item.slug,
+    index: 0,
+  })
+  const activeIndex =
+    activeSlideState.itemKey === item.slug ? activeSlideState.index : 0
+  const setActiveIndex = (index: number) => {
+    setActiveSlideState({ itemKey: item.slug, index })
+  }
 
   useEffect(() => {
     function handleFullscreenChange() {
@@ -67,6 +76,32 @@ export function LearningDetailFlipStage({
     }
   }
 
+  const slides = [
+    ...(item.words || []).map((w) => ({
+      url: w.image?.url || item.image?.url || sceneImage,
+      alt: w.word,
+      label: w.word,
+      meaning: w.meaningBn,
+    })),
+    ...(item.animals || []).map((a) => ({
+      url: a.image?.url || item.image?.url || sceneImage,
+      alt: a.name,
+      label: a.name,
+      meaning: a.meaningBn,
+    })),
+  ]
+
+  if (slides.length === 0) {
+    slides.push({
+      url: item.image?.url || sceneImage,
+      alt: item.exampleWord,
+      label: item.exampleWord,
+      meaning: item.exampleWordMeaningBn,
+    })
+  }
+
+  const activeSlide = slides[activeIndex] || slides[0]
+
   return (
     <section className="flex min-h-0 flex-col rounded-[1.25rem] border-2 border-sky-200 bg-white/88 p-3 shadow-2xl shadow-sky-200/60 backdrop-blur sm:rounded-[1.65rem] sm:p-4 lg:h-full lg:p-5 xl:p-6">
       <div className="group relative block h-[820px] w-full [perspective:1800px] sm:h-[760px] lg:h-auto lg:min-h-0 lg:flex-1">
@@ -80,14 +115,16 @@ export function LearningDetailFlipStage({
             onOpenImage={openImageFullscreen}
             isActive={!isFlipped}
             item={item}
-            sceneImage={sceneImage}
+            slides={slides}
+            activeIndex={activeIndex}
+            setActiveIndex={setActiveIndex}
             sectionTitle={sectionTitle}
           />
           <BackFace
             isActive={isFlipped}
             item={item}
             phrase={phrase}
-            sceneImage={sceneImage}
+            sceneImage={slides[0]?.url || sceneImage}
           />
         </div>
 
@@ -109,8 +146,8 @@ export function LearningDetailFlipStage({
 
       {isImageOpen ? (
         <ImageFullscreenDialog
-          alt={`${item.exampleWord} ছবি`}
-          image={sceneImage}
+          alt={`${activeSlide.label} ছবি`}
+          image={activeSlide.url}
           onClose={closeImageFullscreen}
         />
       ) : null}
@@ -122,15 +159,21 @@ function FrontFace({
   onOpenImage,
   isActive,
   item,
-  sceneImage,
+  slides,
+  activeIndex,
+  setActiveIndex,
   sectionTitle,
 }: {
   onOpenImage: () => void
   isActive: boolean
   item: LearningItem
-  sceneImage: string
+  slides: { url: string; alt: string; label: string; meaning?: string }[]
+  activeIndex: number
+  setActiveIndex: (index: number) => void
   sectionTitle: string
 }) {
+  const activeSlide = slides[activeIndex] || slides[0]
+
   return (
     <div
       aria-hidden={!isActive}
@@ -142,8 +185,8 @@ function FrontFace({
       <div className="min-h-0 rounded-[1rem] bg-amber-50 p-2 shadow-inner sm:rounded-[1.4rem] sm:p-3 lg:p-4 xl:p-5">
         <div className="relative h-[76%] overflow-hidden rounded-2xl bg-sky-100 sm:rounded-3xl lg:h-[78%]">
           <Image
-            src={sceneImage}
-            alt={`${item.exampleWord} ছবি`}
+            src={activeSlide.url}
+            alt={`${activeSlide.label} ছবি`}
             width={720}
             height={620}
             priority
@@ -160,27 +203,37 @@ function FrontFace({
         </div>
 
         <div className="mt-2 grid grid-cols-[34px_1fr_34px] items-center gap-2 sm:mt-3 sm:grid-cols-[36px_1fr_36px]">
-          <RoundArrow direction="left" />
+          <RoundArrow
+            direction="left"
+            onClick={() =>
+              setActiveIndex((activeIndex - 1 + slides.length) % slides.length)
+            }
+          />
           <div className="grid grid-cols-4 gap-2">
-            {[0, 1, 2, 3].map((thumb) => (
-              <div
-                key={thumb}
+            {slides.map((slide, index) => (
+              <button
+                key={index}
+                type="button"
+                onClick={() => setActiveIndex(index)}
                 className={cn(
-                  "overflow-hidden rounded-xl bg-white p-1 shadow-lg",
-                  thumb === 0 && "ring-3 ring-pink-500"
+                  "overflow-hidden rounded-xl bg-white p-1 shadow-lg transition hover:scale-105 focus-visible:ring-2 focus-visible:ring-pink-500 focus-visible:outline-none",
+                  index === activeIndex && "ring-3 ring-pink-500"
                 )}
               >
                 <Image
-                  src={sceneImage}
-                  alt=""
+                  src={slide.url}
+                  alt={slide.alt}
                   width={110}
                   height={90}
                   className="aspect-square w-full rounded-lg bg-sky-100 object-contain"
                 />
-              </div>
+              </button>
             ))}
           </div>
-          <RoundArrow direction="right" />
+          <RoundArrow
+            direction="right"
+            onClick={() => setActiveIndex((activeIndex + 1) % slides.length)}
+          />
         </div>
       </div>
 
@@ -197,7 +250,7 @@ function FrontFace({
         </p>
         <div className="mt-3 rounded-2xl border-2 border-dashed border-pink-300 bg-white/80 px-5 py-3 text-2xl font-black text-slate-700 sm:mt-4 sm:rounded-3xl sm:px-8 sm:py-4 sm:text-3xl lg:text-4xl xl:px-10">
           <span className="text-pink-600">{item.symbol}</span> তে{" "}
-          {item.exampleWord}
+          {activeSlide.label}
         </div>
         <button
           type="button"
@@ -358,10 +411,17 @@ function NavButton({
   )
 }
 
-function RoundArrow({ direction }: { direction: "left" | "right" }) {
+function RoundArrow({
+  direction,
+  onClick,
+}: {
+  direction: "left" | "right"
+  onClick?: () => void
+}) {
   return (
     <button
       type="button"
+      onClick={onClick}
       aria-label={direction === "left" ? "আগের ছবি" : "পরের ছবি"}
       className="grid size-9 place-items-center rounded-full bg-pink-500 text-white shadow-lg shadow-pink-300/70 transition hover:-translate-y-0.5 focus-visible:ring-4 focus-visible:ring-pink-300 focus-visible:outline-none"
     >

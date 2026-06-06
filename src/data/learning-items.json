@@ -1304,7 +1304,7 @@
           "meaningBn": "লম্বা গলার প্রাণী",
           "meaningEn": "Giraffe",
           "image": {
-            "url": "/images/learning/giraffe.jpg",
+            "url": "/images/learning/giraffe.png",
             "alt": "জিরাফ"
           }
         },
@@ -1899,7 +1899,7 @@
           "meaningBn": "লম্বা গলার প্রাণী",
           "meaningEn": "Giraffe",
           "image": {
-            "url": "/images/learning/giraffe.jpg",
+            "url": "/images/learning/giraffe.png",
             "alt": "জিরাফ"
           }
         }
@@ -5316,7 +5316,7 @@
           "meaningBn": "জিরাফ",
           "meaningEn": "Giraffe",
           "image": {
-            "url": "/images/learning/giraffe.jpg",
+            "url": "/images/learning/giraffe.png",
             "alt": "Giraffe"
           }
         }
@@ -8420,7 +8420,7 @@
       "exampleWordMeaningBn": "জিরাফ",
       "exampleWordMeaningEn": "Giraffe",
       "image": {
-        "url": "/images/learning/giraffe.jpg",
+        "url": "/images/learning/giraffe.png",
         "alt": "زرافة"
       },
       "words": [
@@ -8431,7 +8431,7 @@
           "meaningBn": "জিরাফ",
           "meaningEn": "Giraffe",
           "image": {
-            "url": "/images/learning/giraffe.jpg",
+            "url": "/images/learning/giraffe.png",
             "alt": "زرافة"
           }
         },
@@ -8452,7 +8452,7 @@
           "meaningBn": "জিরাফ",
           "meaningEn": "Giraffe",
           "image": {
-            "url": "/images/learning/giraffe.jpg",
+            "url": "/images/learning/giraffe.png",
             "alt": "زرافة"
           }
         },
